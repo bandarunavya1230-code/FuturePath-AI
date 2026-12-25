@@ -3,7 +3,7 @@
 !.env.example
 venv/
 .venv/
-_pycache_/
+__pycache__/
 *.pyc
 instance/
 *.db

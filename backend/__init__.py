@@ -2,6 +2,7 @@
 
 from pathlib import Path
 from flask import Flask, jsonify, send_from_directory
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from backend import db as database
 from backend.config import Config
@@ -25,6 +26,16 @@ def create_app(config_class=Config) -> Flask:
         static_url_path="/assets",
     )
     app.config.from_object(config_class)
+
+    # Trust X-Forwarded-* headers from Google Cloud Run / HTTPS reverse proxies
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_port=1)
+
+    # Warn if production Cloud Run runs without an explicit persistent secret key
+    if app.config.get("USING_EPHEMERAL_SECRET"):
+        app.logger.warning(
+            "FUTUREPATH_SECRET_KEY is not set in this Cloud Run environment. "
+            "Sessions will reset on container restart. Set FUTUREPATH_SECRET_KEY via Secret Manager or env vars."
+        )
 
     # Register database lifecycle & initialize tables + sample data
     database.init_app(app)
@@ -71,7 +82,7 @@ def create_app(config_class=Config) -> Flask:
 
     @app.errorhandler(413)
     def handle_too_large(error):
-        return jsonify({"ok": False, "message": "Request payload exceeds the 2 MB limit."}), 413
+        return jsonify({"ok": False, "message": "Request payload exceeds the 6 MB limit."}), 413
 
     @app.errorhandler(500)
     def handle_server_error(error):
