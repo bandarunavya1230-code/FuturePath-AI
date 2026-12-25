@@ -451,7 +451,8 @@ def get_db():
             import psycopg
             from psycopg.rows import dict_row
 
-            raw_conn = psycopg.connect(db_url, row_factory=dict_row)
+            # prepare_threshold=None ensures full compatibility with Neon pooled (PgBouncer) & direct URLs
+            raw_conn = psycopg.connect(db_url, row_factory=dict_row, prepare_threshold=None)
             g.db = _PostgresConnectionAdapter(raw_conn, psycopg)
         else:
             db_path = Path(current_app.config["DATABASE_PATH"])
