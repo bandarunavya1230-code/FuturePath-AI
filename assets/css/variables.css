@@ -1,0 +1,87 @@
+/* ==========================================================================
+   FuturePath AI — Design System Tokens
+   Palette: Deep Navy, Crisp White, Signature Teal
+   ========================================================================== */
+
+:root {
+  /* Brand Colors */
+  --navy-950: #071528;
+  --navy-900: #0b1f3a;
+  --navy-800: #102a4e;
+  --navy-700: #163761;
+  --navy-600: #234b7a;
+  --navy-100: #e8eef6;
+  --navy-50: #f3f7fb;
+
+  --teal-700: #0f766e;
+  --teal-600: #0d9488;
+  --teal-500: #14b8a6;
+  --teal-400: #2dd4bf;
+  --teal-200: #99f6e4;
+  --teal-100: #ccfbf1;
+  --teal-50: #f0fdfa;
+
+  /* Neutrals */
+  --white: #ffffff;
+  --surface-page: #fbfdff;
+  --surface-alt: #f4f8fc;
+  --surface-card: #ffffff;
+  --border-subtle: rgba(11, 31, 58, 0.08);
+  --border-medium: rgba(11, 31, 58, 0.14);
+  --border-teal: rgba(13, 148, 136, 0.28);
+
+  --text-primary: #0b1f3a;
+  --text-secondary: #3e526b;
+  --text-muted: #64748b;
+  --text-on-dark: #f8fafc;
+  --text-on-dark-muted: rgba(248, 250, 252, 0.72);
+
+  /* Semantic Accents */
+  --success: #0d9488;
+  --success-bg: #f0fdfa;
+  --amber: #d97706;
+  --amber-bg: #fffbeb;
+  --rose: #e11d48;
+  --rose-bg: #fff1f2;
+  --indigo: #2563eb;
+  --indigo-bg: #eff6ff;
+
+  /* Gradients */
+  --grad-navy: linear-gradient(135deg, #071528 0%, #0b1f3a 55%, #163761 100%);
+  --grad-teal: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #14b8a6 100%);
+  --grad-teal-bright: linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%);
+  --grad-hero-bg: radial-gradient(circle at 12% 18%, rgba(20, 184, 166, 0.11) 0%, transparent 42%),
+    radial-gradient(circle at 86% 12%, rgba(22, 55, 97, 0.08) 0%, transparent 45%),
+    linear-gradient(180deg, #f6faff 0%, #ffffff 78%);
+  --grad-text-accent: linear-gradient(120deg, #0f766e 0%, #0d9488 45%, #14b8a6 100%);
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(11, 31, 58, 0.05);
+  --shadow-sm: 0 4px 12px -4px rgba(11, 31, 58, 0.07), 0 1px 3px rgba(11, 31, 58, 0.04);
+  --shadow-md: 0 12px 28px -8px rgba(11, 31, 58, 0.1), 0 4px 10px -4px rgba(11, 31, 58, 0.04);
+  --shadow-lg: 0 24px 56px -16px rgba(11, 31, 58, 0.16), 0 8px 20px -8px rgba(11, 31, 58, 0.06);
+  --shadow-teal: 0 10px 24px -8px rgba(13, 148, 136, 0.42);
+  --shadow-nav: 0 10px 30px -18px rgba(11, 31, 58, 0.2);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-pill: 9999px;
+
+  /* Layout */
+  --container-max: 1200px;
+  --nav-height: 76px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-out);
+  --transition-base: 280ms var(--ease-out);
+  --transition-slow: 500ms var(--ease-out);
+}

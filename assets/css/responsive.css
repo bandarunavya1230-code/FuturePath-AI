@@ -1,0 +1,245 @@
+/* ==========================================================================
+   FuturePath AI — Responsive Breakpoints
+   Optimized for Desktop, Laptop, Tablet, and Mobile
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .hero-layout {
+    gap: 36px;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .float-card-top {
+    right: -6px;
+  }
+
+  .float-card-bottom {
+    left: -8px;
+  }
+
+  .opp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-grid {
+    gap: 36px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 960px) {
+  .primary-nav,
+  .nav-actions,
+  .nav-user {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+  }
+
+  .hero {
+    padding: 44px 0 72px;
+  }
+
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .hero-content {
+    text-align: center;
+  }
+
+  .hero-description {
+    margin-inline: auto;
+  }
+
+  .hero-cta-group,
+  .hero-stats {
+    justify-content: center;
+  }
+
+  .float-card {
+    display: none;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .feature-card-wide {
+    grid-column: span 2;
+    grid-template-columns: 1fr;
+  }
+
+  .skill-lab-grid,
+  .notice-lab-grid,
+  .assistant-shell,
+  .about-grid,
+  .journey-spotlight {
+    grid-template-columns: 1fr;
+  }
+
+  .steps-timeline {
+    grid-template-columns: 1fr;
+  }
+
+  .steps-connector {
+    display: none;
+  }
+
+  .roadmap-phases {
+    grid-template-columns: 1fr;
+  }
+
+  .lab-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .container {
+    width: min(100% - 32px, var(--container-max));
+  }
+
+  .section {
+    padding: 68px 0;
+  }
+
+  .section-header {
+    margin-bottom: 38px;
+  }
+
+  .hero-title {
+    font-size: 2.3rem;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .stat-divider {
+    display: none;
+  }
+
+  .console-score-card,
+  .readiness-summary-card {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .console-body {
+    padding: 16px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-card-wide {
+    grid-column: span 1;
+  }
+
+  .lab-wrapper {
+    padding: 20px 16px;
+    border-radius: var(--radius-xl);
+  }
+
+  .lab-stage {
+    padding: 18px 16px;
+  }
+
+  .lab-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .lab-tab {
+    flex-shrink: 0;
+    padding: 9px 13px;
+    font-size: 0.82rem;
+  }
+
+  .gap-columns,
+  .opp-grid,
+  .parsed-meta-grid,
+  .about-pillars,
+  .form-two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .search-box {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .journey-spotlight {
+    padding: 26px 22px;
+  }
+
+  .cta-card {
+    padding: 46px 22px;
+  }
+
+  .cta-newsletter {
+    flex-direction: column;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+  }
+
+  .cta-buttons .btn {
+    width: 100%;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .modal-card {
+    padding: 24px 20px;
+  }
+
+  .opp-modal-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .toast-container {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .console-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mobile-drawer-actions {
+    grid-template-columns: 1fr;
+  }
+}

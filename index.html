@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FuturePath AI — Find Your Direction. Build Your Future. Discover Opportunities. Take the Next Step. An intelligent academic companion for skill gap analysis, opportunity matching, learning roadmaps, campus assistance, and notice intelligence." />
+  <meta name="theme-color" content="#0B1F3A" />
+  <title>FuturePath AI — Your Campus Journey, Made Smarter</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/futurepath-icon.svg" />
+
+  <!-- Typography: Plus Jakarta Sans + Inter with clean system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- =====================================================================
+       1. Navigation Bar
+       ===================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo" aria-label="FuturePath AI Home">
+        <svg class="brand-mark" viewBox="0 0 48 48" width="38" height="38" aria-hidden="true">
+          <defs>
+            <linearGradient id="navLogoNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#16325B" />
+              <stop offset="100%" stop-color="#0B1F3A" />
+            </linearGradient>
+            <linearGradient id="navLogoTeal" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0D9488" />
+              <stop offset="100%" stop-color="#2DD4BF" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#navLogoNavy)" />
+          <path d="M13 33C13 24.5 18.5 21 26.5 21H31" stroke="rgba(255,255,255,0.22)" stroke-width="2.5" stroke-linecap="round" fill="none" />
+          <path d="M13 33L21.5 24.5L26 28.5L35 16.5" stroke="url(#navLogoTeal)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <path d="M29.2 16.5H35V22.3" stroke="url(#navLogoTeal)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <circle cx="13" cy="33" r="3" fill="#FFFFFF" />
+          <circle cx="21.5" cy="24.5" r="2.2" fill="#2DD4BF" />
+          <path d="M35.5 9.2L36.5 11.7L39 12.7L36.5 13.7L35.5 16.2L34.5 13.7L32 12.7L34.5 11.7Z" fill="#FFFFFF" />
+        </svg>
+        <span class="brand-wordmark">Future<span>Path</span></span>
+        <span class="brand-badge">AI</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link is-active" data-nav="home">Home</a></li>
+          <li><a href="#features" class="nav-link" data-nav="features">Features</a></li>
+          <li><a href="#how-it-works" class="nav-link" data-nav="how-it-works">How It Works</a></li>
+          <li><a href="#about" class="nav-link" data-nav="about">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions" id="navActions">
+        <button type="button" class="btn btn-ghost" id="btnOpenLogin">Login</button>
+        <button type="button" class="btn btn-primary" id="btnOpenGetStarted">
+          Get Started
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- Shown after a user signs in or finishes onboarding -->
+      <div class="nav-user hidden" id="navUser">
+        <a href="/dashboard" class="btn btn-teal-soft btn-sm">Dashboard</a>
+        <button type="button" class="user-pill" id="btnOpenProfile" title="View or edit your FuturePath profile">
+          <span class="user-avatar" id="navUserAvatar">FP</span>
+          <span class="user-meta">
+            <strong id="navUserName">Student</strong>
+            <small id="navUserRole">Explorer</small>
+          </span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnLogout" aria-label="Sign out">Sign out</button>
+      </div>
+
+      <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-inner">
+        <ul class="mobile-nav-links">
+          <li><a href="#home" class="mobile-nav-link">Home</a></li>
+          <li><a href="#features" class="mobile-nav-link">Features</a></li>
+          <li><a href="#feature-lab" class="mobile-nav-link">Interactive Lab</a></li>
+          <li><a href="#how-it-works" class="mobile-nav-link">How It Works</a></li>
+          <li><a href="#about" class="mobile-nav-link">About</a></li>
+          <li><a href="/dashboard" class="mobile-nav-link">Student Dashboard</a></li>
+        </ul>
+        <div class="mobile-drawer-actions" id="mobileDrawerGuestActions">
+          <button type="button" class="btn btn-outline btn-block" id="btnMobileLogin">Login</button>
+          <button type="button" class="btn btn-primary btn-block" id="btnMobileGetStarted">Get Started</button>
+        </div>
+        <div class="mobile-drawer-actions hidden" id="mobileDrawerUserActions">
+          <a href="/dashboard" class="btn btn-teal-soft btn-block">Dashboard</a>
+          <button type="button" class="btn btn-outline btn-block" id="btnMobileLogout">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ===================================================================
+         2. Hero Section
+         =================================================================== -->
+    <section class="hero" id="home">
+      <div class="hero-grid-pattern" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-teal" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-navy" aria-hidden="true"></div>
+
+      <div class="container hero-layout">
+        <div class="hero-content reveal">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Academic Career Intelligence Platform</span>
+          </div>
+
+          <p class="hero-tagline">
+            Find Your Direction <span>•</span> Build Your Future <span>•</span> Discover Opportunities <span>•</span> Take the Next Step
+          </p>
+
+          <h1 class="hero-title">
+            Your Campus Journey,<br />
+            <span class="gradient-text">Made Smarter.</span>
+          </h1>
+
+          <p class="hero-description">
+            FuturePath AI unites intelligent skill gap analysis, personalized opportunity matching, structured learning roadmaps, 24/7 campus guidance, and automated notice intelligence—helping students turn scattered university information into confident career momentum.
+          </p>
+
+          <div class="hero-cta-group">
+            <button type="button" class="btn btn-primary btn-lg" id="btnHeroExplore">
+              Explore Your Future
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <a href="#features" class="btn btn-secondary btn-lg">
+              Discover Features
+            </a>
+          </div>
+
+          <div class="hero-trust-row">
+            <div class="hero-greeting-pill" id="heroGreetingPill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span id="heroGreetingText">No credit card needed · Personalized in under 2 minutes</span>
+            </div>
+          </div>
+
+          <div class="hero-stats" aria-label="Platform highlights">
+            <div class="stat-item">
+              <span class="stat-value" data-count="12400" data-suffix="+">0</span>
+              <span class="stat-label">Students Guided</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value" data-count="3800" data-suffix="+">0</span>
+              <span class="stat-label">Active Opportunities</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value" data-count="94" data-suffix="%">0</span>
+              <span class="stat-label">Deadline Accuracy</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value" data-count="42" data-suffix="">0</span>
+              <span class="stat-label">Partner Campuses</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Interactive Campus Intelligence Console -->
+        <div class="hero-visual reveal reveal-delay-1">
+          <div class="console-shell" role="region" aria-label="Interactive FuturePath AI preview console">
+            <div class="console-topbar">
+              <div class="console-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="console-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+                FuturePath AI Workspace
+              </div>
+              <span class="console-live-pill">LIVE PREVIEW</span>
+            </div>
+
+            <div class="console-tabs" role="tablist" aria-label="Workspace preview tabs">
+              <button type="button" class="console-tab is-active" role="tab" aria-selected="true" data-console-tab="readiness">Readiness</button>
+              <button type="button" class="console-tab" role="tab" aria-selected="false" data-console-tab="matches">Matches</button>
+              <button type="button" class="console-tab" role="tab" aria-selected="false" data-console-tab="notices">Notices</button>
+              <button type="button" class="console-tab" role="tab" aria-selected="false" data-console-tab="assistant">Assistant</button>
+            </div>
+
+            <div class="console-body">
+              <!-- Console Panel 1: Readiness -->
+              <div class="console-panel is-active" data-console-panel="readiness">
+                <div class="console-role-row">
+                  <label for="heroRoleSelect">Target track</label>
+                  <select id="heroRoleSelect" class="mini-select" aria-label="Select target career track">
+                    <option value="ml">AI/ML Engineer</option>
+                    <option value="datascientist">Data Scientist</option>
+                    <option value="fullstack" selected>Full Stack Developer</option>
+                    <option value="software">Software Engineer</option>
+                    <option value="data">Data Analyst</option>
+                    <option value="product">Product Designer</option>
+                  </select>
+                </div>
+
+                <div class="console-score-card">
+                  <div class="radial-gauge" id="heroGauge">
+                    <svg viewBox="0 0 120 120" width="110" height="110" aria-hidden="true">
+                      <circle class="gauge-track" cx="60" cy="60" r="48" />
+                      <circle class="gauge-progress" id="heroGaugeCircle" cx="60" cy="60" r="48" />
+                    </svg>
+                    <div class="gauge-label">
+                      <strong id="heroGaugePercent">72%</strong>
+                      <span>Ready</span>
+                    </div>
+                  </div>
+                  <div class="console-score-details">
+                    <h3 id="heroScoreTitle">Full-Stack Developer</h3>
+                    <p id="heroScoreSubtitle">You match 5 of 7 core industry benchmarks.</p>
+                    <div class="mini-progress-bars">
+                      <div class="mini-bar-row">
+                        <span>Core Skills</span>
+                        <div class="mini-track"><div class="mini-fill" id="heroBarCore" style="width: 78%"></div></div>
+                      </div>
+                      <div class="mini-bar-row">
+                        <span>Portfolio Fit</span>
+                        <div class="mini-track"><div class="mini-fill mini-fill-navy" id="heroBarPortfolio" style="width: 64%"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="console-skill-section">
+                  <div class="mini-section-head">
+                    <span>Priority gaps to close</span>
+                    <button type="button" class="text-link-btn" data-jump-lab="skill-gap">Customize →</button>
+                  </div>
+                  <div class="chip-row" id="heroGapChips"></div>
+                </div>
+              </div>
+
+              <!-- Console Panel 2: Matches -->
+              <div class="console-panel" data-console-panel="matches">
+                <div class="mini-section-head">
+                  <span>Top opportunities for your profile</span>
+                  <button type="button" class="text-link-btn" data-jump-lab="opportunities">View all →</button>
+                </div>
+                <div class="console-list" id="heroMatchesList"></div>
+              </div>
+
+              <!-- Console Panel 3: Notices -->
+              <div class="console-panel" data-console-panel="notices">
+                <div class="mini-section-head">
+                  <span>Extracted campus notice alert</span>
+                  <button type="button" class="text-link-btn" data-jump-lab="notices">Parse notice →</button>
+                </div>
+                <div class="notice-preview-card">
+                  <div class="notice-preview-top">
+                    <span class="badge badge-rose">High Priority</span>
+                    <span class="notice-date-pill">Due in 5 days</span>
+                  </div>
+                  <h4>Merit-cum-Means Scholarship Renewal (2026–27)</h4>
+                  <p>Extracted from a 3-page PDF circular issued by the Dean of Student Affairs.</p>
+                  <ul class="notice-meta-list">
+                    <li><strong>Eligibility:</strong> CGPA ≥ 7.5, B.Tech / B.Sc Years 2–4</li>
+                    <li><strong>Required:</strong> Transcript, Fee Receipt, Income Form</li>
+                    <li><strong>Submission:</strong> Academic Portal → Block A Desk</li>
+                  </ul>
+                  <div class="notice-actions">
+                    <button type="button" class="btn btn-teal-soft btn-sm" id="btnHeroDownloadIcs">Add Calendar Reminder</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-jump-lab="notices">Try Live Parser</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Console Panel 4: Assistant -->
+              <div class="console-panel" data-console-panel="assistant">
+                <div class="mini-chat-thread" id="heroMiniChat">
+                  <div class="chat-bubble bot">
+                    <span class="chat-sender">FuturePath AI</span>
+                    Ask me about internships, scholarships, resume gaps, or upcoming campus deadlines.
+                  </div>
+                </div>
+                <div class="mini-prompt-row">
+                  <button type="button" class="prompt-chip" data-hero-prompt="Which skills should I focus on this semester?">Focus skills</button>
+                  <button type="button" class="prompt-chip" data-hero-prompt="Any active scholarships matching CGPA 8+?">Scholarships</button>
+                  <button type="button" class="prompt-chip" data-hero-prompt="Build a 30-day internship prep plan.">Prep plan</button>
+                </div>
+                <div class="mini-chat-footer">
+                  <button type="button" class="btn btn-primary btn-sm btn-block" data-jump-lab="assistant">Open Full Campus Assistant →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating contextual accents -->
+          <div class="float-card float-card-top" aria-hidden="true">
+            <div class="float-icon teal">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            </div>
+            <div>
+              <strong>Notice Decoded</strong>
+              <span>3 key deadlines added</span>
+            </div>
+          </div>
+
+          <div class="float-card float-card-bottom" aria-hidden="true">
+            <div class="float-icon navy">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+            </div>
+            <div>
+              <strong>Match Score</strong>
+              <span>+18% this semester</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. Features Section + Interactive Feature Lab
+         =================================================================== -->
+    <section class="section features-section" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Core Capabilities</span>
+          <h2 class="section-title">Five Intelligent Pillars for Academic &amp; Career Growth</h2>
+          <p class="section-subtitle">
+            Every feature works together inside one unified academic workspace—select any card to launch its live interactive demo below.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Feature 1 -->
+          <article class="feature-card reveal" data-feature="skill-gap">
+            <div class="feature-icon-wrap teal">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3v18h18" />
+                <path d="m19 9-5 5-4-4-3 3" />
+                <circle cx="19" cy="9" r="1.5" />
+              </svg>
+            </div>
+            <div class="feature-meta">01 · DIAGNOSTICS</div>
+            <h3>Skill Gap Analyzer</h3>
+            <p>Benchmark your current technical and academic competencies against target roles to pinpoint high-impact skills to build next.</p>
+            <ul class="feature-bullets">
+              <li>Role-specific readiness scoring</li>
+              <li>Priority-ranked learning gaps</li>
+            </ul>
+            <button type="button" class="feature-action-btn" data-jump-lab="skill-gap">
+              Launch Skill Analyzer
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </article>
+
+          <!-- Feature 2 -->
+          <article class="feature-card reveal reveal-delay-1" data-feature="opportunities">
+            <div class="feature-icon-wrap navy">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+                <path d="M11 8v6" />
+                <path d="M8 11h6" />
+              </svg>
+            </div>
+            <div class="feature-meta">02 · DISCOVERY</div>
+            <h3>Opportunity Matcher</h3>
+            <p>Filter out noise and surface internships, scholarships, hackathons, and research fellowships ranked by eligibility and skill fit.</p>
+            <ul class="feature-bullets">
+              <li>Smart eligibility filtering</li>
+              <li>One-click bookmark tracking</li>
+            </ul>
+            <button type="button" class="feature-action-btn" data-jump-lab="opportunities">
+              Explore Matches
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </article>
+
+          <!-- Feature 3 -->
+          <article class="feature-card reveal reveal-delay-2" data-feature="roadmap">
+            <div class="feature-icon-wrap teal">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="6" cy="19" r="3" />
+                <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+                <circle cx="18" cy="5" r="3" />
+              </svg>
+            </div>
+            <div class="feature-meta">03 · EXECUTION</div>
+            <h3>Learning Roadmap</h3>
+            <p>Convert ambitious career goals into achievable weekly milestones, hands-on project checkpoints, and clear semester timelines.</p>
+            <ul class="feature-bullets">
+              <li>Adaptive milestone checklists</li>
+              <li>Saved progress tracking</li>
+            </ul>
+            <button type="button" class="feature-action-btn" data-jump-lab="roadmap">
+              Open Roadmap
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </article>
+
+          <!-- Feature 4 -->
+          <article class="feature-card reveal" data-feature="assistant">
+            <div class="feature-icon-wrap navy">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                <path d="M8 10h.01" />
+                <path d="M12 10h.01" />
+                <path d="M16 10h.01" />
+              </svg>
+            </div>
+            <div class="feature-meta">04 · GUIDANCE</div>
+            <h3>Campus Assistant</h3>
+            <p>Your always-on AI academic advisor for resume critiques, interview strategy, scholarship eligibility, and campus process clarity.</p>
+            <ul class="feature-bullets">
+              <li>Instant context-aware answers</li>
+              <li>Quick-start study prompts</li>
+            </ul>
+            <button type="button" class="feature-action-btn" data-jump-lab="assistant">
+              Chat With Assistant
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </article>
+
+          <!-- Feature 5 -->
+          <article class="feature-card feature-card-wide reveal reveal-delay-1" data-feature="notices">
+            <div class="feature-wide-left">
+              <div class="feature-icon-wrap gradient">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <path d="m9 15 2 2 4-4" />
+                </svg>
+              </div>
+              <div class="feature-meta">05 · AUTOMATION</div>
+              <h3>Notice Intelligence</h3>
+              <p>Paste any dense college circular, scholarship PDF snippet, or placement email. FuturePath AI extracts deadlines, eligibility rules, priority levels, and step-by-step action items in seconds.</p>
+              <button type="button" class="feature-action-btn" data-jump-lab="notices">
+                Try Live Notice Parser
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+            <div class="feature-wide-preview" aria-hidden="true">
+              <div class="extract-pill-row">
+                <span class="mini-extract-tag">Raw Circular</span>
+                <span class="extract-arrow">→</span>
+                <span class="mini-extract-tag teal">Deadline Detected</span>
+                <span class="mini-extract-tag navy">Eligibility</span>
+                <span class="mini-extract-tag amber">Action List</span>
+              </div>
+              <div class="extract-mock-lines">
+                <div><span>Source</span><strong>Placement &amp; Training Cell</strong></div>
+                <div><span>Deadline</span><strong class="teal-text">15 Jan 2027 · 5:00 PM</strong></div>
+                <div><span>Priority</span><strong class="rose-text">Urgent · Mandatory</strong></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Feature Lab -->
+        <div class="lab-wrapper reveal" id="feature-lab">
+          <div class="lab-header">
+            <div>
+              <span class="section-tag">Interactive Experience</span>
+              <h3>Try FuturePath AI Live</h3>
+              <p>Interact directly with working simulations of all five core modules—changes sync across the dashboard and save locally in your browser.</p>
+            </div>
+            <div class="lab-profile-status" id="labProfileBadge">
+              <span class="status-dot"></span>
+              <span id="labProfileText">Exploring as Guest</span>
+            </div>
+          </div>
+
+          <div class="lab-tabs" role="tablist" aria-label="FuturePath interactive modules">
+            <button type="button" class="lab-tab is-active" role="tab" aria-selected="true" data-lab-tab="skill-gap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Skill Gap Analyzer</span>
+            </button>
+            <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="opportunities">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span>Opportunity Matcher</span>
+            </button>
+            <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="roadmap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+              <span>Learning Roadmap</span>
+            </button>
+            <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="assistant">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>Campus Assistant</span>
+            </button>
+            <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="notices">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="m9 15 2 2 4-4"/></svg>
+              <span>Notice Intelligence</span>
+            </button>
+          </div>
+
+          <div class="lab-stage">
+            <!-- Lab Panel 1: Skill Gap Analyzer -->
+            <div class="lab-panel is-active" data-lab-panel="skill-gap">
+              <div class="skill-lab-grid">
+                <div class="skill-lab-controls">
+                  <div class="field-group">
+                    <label for="labRoleSelect">1. Choose your target career role</label>
+                    <select id="labRoleSelect" class="form-select">
+                      <option value="ml">AI/ML Engineer</option>
+                      <option value="datascientist">Data Scientist</option>
+                      <option value="fullstack" selected>Full Stack Developer</option>
+                      <option value="software">Software Engineer</option>
+                      <option value="data">Data Analyst</option>
+                      <option value="product">Product Designer</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <div class="field-label-row">
+                      <span>2. Toggle skills you currently have</span>
+                      <span class="helper-count" id="skillSelectedCount">0 selected</span>
+                    </div>
+                    <div class="skill-toggle-grid" id="skillToggleGrid"></div>
+                  </div>
+                  <div class="lab-inline-actions">
+                    <button type="button" class="btn btn-primary btn-sm" id="btnSyncRoadmap">Sync Gaps to Roadmap</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btnResetSkills">Reset Selection</button>
+                  </div>
+                </div>
+
+                <div class="skill-lab-results">
+                  <div class="readiness-summary-card">
+                    <div class="radial-gauge lg">
+                      <svg viewBox="0 0 120 120" width="132" height="132" aria-hidden="true">
+                        <circle class="gauge-track" cx="60" cy="60" r="48" />
+                        <circle class="gauge-progress" id="labGaugeCircle" cx="60" cy="60" r="48" />
+                      </svg>
+                      <div class="gauge-label">
+                        <strong id="labGaugePercent">0%</strong>
+                        <span>Match</span>
+                      </div>
+                    </div>
+                    <div>
+                      <span class="badge badge-teal" id="labReadinessTier">Building Momentum</span>
+                      <h4 id="labReadinessTitle">Role Readiness</h4>
+                      <p id="labReadinessMessage">Select skills on the left to calculate your personalized gap analysis.</p>
+                    </div>
+                  </div>
+
+                  <div class="gap-columns">
+                    <div class="gap-box">
+                      <h5>Matched Strengths</h5>
+                      <div class="chip-row" id="labMatchedList"></div>
+                    </div>
+                    <div class="gap-box">
+                      <h5>Priority Gaps</h5>
+                      <div class="chip-row" id="labMissingList"></div>
+                    </div>
+                  </div>
+
+                  <div class="recommendation-box">
+                    <div class="rec-head-row">
+                      <h5>Recommended Learning Sequence</h5>
+                      <span class="engine-mini-pill" id="labEngineBadge">TF-IDF + Cosine Similarity</span>
+                    </div>
+                    <ol class="learning-order-list" id="labLearningOrder"></ol>
+                    <p id="labRecommendationText"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lab Panel 2: Opportunity Matcher -->
+            <div class="lab-panel" data-lab-panel="opportunities">
+              <div class="opp-toolbar">
+                <div class="filter-pills" id="oppFilters" role="group" aria-label="Filter opportunities by category">
+                  <button type="button" class="filter-pill is-active" data-opp-filter="all">All</button>
+                  <button type="button" class="filter-pill" data-opp-filter="Internship">Internships</button>
+                  <button type="button" class="filter-pill" data-opp-filter="Scholarship">Scholarships</button>
+                  <button type="button" class="filter-pill" data-opp-filter="Workshop">Workshops</button>
+                  <button type="button" class="filter-pill" data-opp-filter="Hackathon">Hackathons</button>
+                  <button type="button" class="filter-pill" data-opp-filter="saved">Saved (<span id="savedOppCount">0</span>)</button>
+                </div>
+                <div class="search-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="search" id="oppSearchInput" placeholder="Search role, org, or skill..." aria-label="Search opportunities" />
+                </div>
+              </div>
+              <div class="sample-data-banner" role="note">
+                <strong>SAMPLE DATA:</strong> Demonstration opportunities, eligibility rules, and schedules below are synthetic sample entries generated for matching tests—not real opportunities or official deadlines.
+              </div>
+              <div class="opp-grid" id="oppGrid"></div>
+            </div>
+
+            <!-- Lab Panel 3: Learning Roadmap -->
+            <div class="lab-panel" data-lab-panel="roadmap">
+              <div class="roadmap-top-bar">
+                <div>
+                  <h4 id="roadmapTitle">Full-Stack Developer Roadmap</h4>
+                  <p id="roadmapSubtitle">Interactive weekly milestones tailored to close your priority gaps.</p>
+                </div>
+                <div class="roadmap-progress-widget">
+                  <div class="roadmap-progress-meta">
+                    <span id="roadmapProgressLabel">0 of 0 completed</span>
+                    <strong id="roadmapProgressPercent">0%</strong>
+                  </div>
+                  <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="roadmapProgressFill"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="roadmap-phases" id="roadmapPhases"></div>
+              <div class="roadmap-footer-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="btnResetRoadmap">Reset Checklist</button>
+                <button type="button" class="btn btn-teal-soft btn-sm" id="btnExportRoadmap">Download Study Plan (.txt)</button>
+              </div>
+            </div>
+
+            <!-- Lab Panel 4: Campus Assistant -->
+            <div class="lab-panel" data-lab-panel="assistant">
+              <div class="assistant-shell">
+                <div class="assistant-sidebar">
+                  <h5>Suggested Prompts</h5>
+                  <div class="assistant-prompts">
+                    <button type="button" class="assistant-prompt-btn" data-chat-prompt="How can I prepare for summer internships in 6 weeks?">6-week internship prep plan</button>
+                    <button type="button" class="assistant-prompt-btn" data-chat-prompt="What scholarships can I apply for right now?">Active scholarship guidance</button>
+                    <button type="button" class="assistant-prompt-btn" data-chat-prompt="Review my top skill gaps for my target role.">Analyze my skill gaps</button>
+                    <button type="button" class="assistant-prompt-btn" data-chat-prompt="Tips to make my student resume stand out?">Resume improvement tips</button>
+                    <button type="button" class="assistant-prompt-btn" data-chat-prompt="How do I balance exams, projects, and hackathons?">Balance exams &amp; projects</button>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btnClearChat">Clear conversation</button>
+                </div>
+                <div class="assistant-main">
+                  <div class="assistant-messages" id="assistantMessages" aria-live="polite"></div>
+                  <form class="assistant-form" id="assistantForm">
+                    <input type="text" id="assistantInput" placeholder="Ask about deadlines, skills, scholarships, resumes, or exams..." aria-label="Ask FuturePath Campus Assistant" required />
+                    <button type="submit" class="btn btn-primary">
+                      Send
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lab Panel 5: Notice Intelligence -->
+            <div class="lab-panel" data-lab-panel="notices">
+              <div class="notice-lab-grid">
+                <div class="notice-input-col">
+                  <div class="field-label-row">
+                    <label for="noticeTextarea">Paste any raw campus notice or circular</label>
+                    <span class="sample-label">or load sample:</span>
+                  </div>
+                  <div class="sample-notice-row">
+                    <button type="button" class="sample-chip is-active" data-sample-notice="placement">Placement Drive</button>
+                    <button type="button" class="sample-chip" data-sample-notice="scholarship">Scholarship Notice</button>
+                    <button type="button" class="sample-chip" data-sample-notice="hackathon">Hackathon Circular</button>
+                  </div>
+                  <textarea id="noticeTextarea" class="notice-textarea" rows="8" aria-label="Raw campus notice text"></textarea>
+                  <div class="lab-inline-actions">
+                    <button type="button" class="btn btn-primary" id="btnParseNotice">
+                      Analyze Notice
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+                    </button>
+                    <button type="button" class="btn btn-outline" id="btnClearNotice">Clear</button>
+                  </div>
+                </div>
+                <div class="notice-output-col">
+                  <div class="parsed-card" id="parsedNoticeCard">
+                    <div class="parsed-header">
+                      <span class="badge badge-teal" id="parsedCategory">Placement</span>
+                      <span class="badge badge-rose" id="parsedPriority">High Priority</span>
+                    </div>
+                    <h4 id="parsedTitle">Extracted Notice Summary</h4>
+                    <div class="parsed-meta-grid">
+                      <div class="parsed-meta-item">
+                        <span>Deadline</span>
+                        <strong id="parsedDeadline">—</strong>
+                      </div>
+                      <div class="parsed-meta-item">
+                        <span>Department / Source</span>
+                        <strong id="parsedDepartment">—</strong>
+                      </div>
+                      <div class="parsed-meta-item">
+                        <span>Eligibility</span>
+                        <strong id="parsedEligibility">—</strong>
+                      </div>
+                      <div class="parsed-meta-item">
+                        <span>Estimated Effort</span>
+                        <strong id="parsedEffort">—</strong>
+                      </div>
+                    </div>
+                    <div class="parsed-actions-box">
+                      <h5>Extracted Action Items</h5>
+                      <ul id="parsedActionItems"></ul>
+                    </div>
+                    <button type="button" class="btn btn-teal-soft btn-sm btn-block" id="btnExportNoticeIcs">
+                      Download Calendar Reminder (.ics)
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. How It Works Section
+         =================================================================== -->
+    <section class="section how-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">How It Works</span>
+          <h2 class="section-title">Three Simple Steps From Uncertainty to Direction</h2>
+          <p class="section-subtitle">
+            Designed around a real student semester—start fast, discover what fits you best, and build measurable momentum week after week.
+          </p>
+        </div>
+
+        <div class="steps-timeline">
+          <div class="steps-connector" aria-hidden="true"></div>
+
+          <article class="step-card is-active reveal" data-step="0" tabindex="0" role="button" aria-label="Step 1: Create Profile">
+            <div class="step-badge-row">
+              <span class="step-number">01</span>
+              <span class="step-duration">~2 mins</span>
+            </div>
+            <div class="step-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>
+            </div>
+            <h3>Create Profile</h3>
+            <p>Add your degree, semester, current skills, academic goals, and interests to build a living student intelligence profile.</p>
+            <button type="button" class="step-link" id="btnStepCreateProfile">Launch Profile Builder →</button>
+          </article>
+
+          <article class="step-card reveal reveal-delay-1" data-step="1" tabindex="0" role="button" aria-label="Step 2: Discover Opportunities">
+            <div class="step-badge-row">
+              <span class="step-number">02</span>
+              <span class="step-duration">Instant</span>
+            </div>
+            <div class="step-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <h3>Discover Opportunities</h3>
+            <p>Unlock ranked internships, scholarships, hackathons, research programs, and decoded campus notices matched directly to you.</p>
+            <button type="button" class="step-link" data-jump-lab="opportunities">Preview Ranked Matches →</button>
+          </article>
+
+          <article class="step-card reveal reveal-delay-2" data-step="2" tabindex="0" role="button" aria-label="Step 3: Follow Roadmap">
+            <div class="step-badge-row">
+              <span class="step-number">03</span>
+              <span class="step-duration">Ongoing</span>
+            </div>
+            <div class="step-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <h3>Follow Roadmap</h3>
+            <p>Close skill gaps using bite-sized milestones, monitor semester readiness, and enter every interview or deadline prepared.</p>
+            <button type="button" class="step-link" data-jump-lab="roadmap">Explore Study Roadmap →</button>
+          </article>
+        </div>
+
+        <div class="journey-spotlight reveal" id="journeySpotlight">
+          <div class="spotlight-copy">
+            <span class="spotlight-kicker" id="spotlightKicker">STEP 01 OF 03 · PERSONALIZATION</span>
+            <h3 id="spotlightTitle">Start with who you are—not a generic template.</h3>
+            <p id="spotlightDesc">FuturePath AI combines your major, year of study, current skills, and dream role into a single profile that adapts as you complete courses, projects, and certifications.</p>
+            <div class="spotlight-tags" id="spotlightTags">
+              <span>Major &amp; Semester</span>
+              <span>Skill Self-Assessment</span>
+              <span>Target Roles</span>
+              <span>Saved Locally</span>
+            </div>
+          </div>
+          <div class="spotlight-metric">
+            <div class="spotlight-stat-num" id="spotlightMetricNum">90s</div>
+            <div class="spotlight-stat-label" id="spotlightMetricLabel">Average setup time for a personalized academic dashboard</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. About Section (Problem & Solution)
+         =================================================================== -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-visual reveal">
+            <div class="about-image-frame">
+              <img src="assets/images/about-campus-vision.png" alt="Minimalist architectural illustration of FuturePath AI academic hub with student progress pathways" class="about-img" id="aboutIllustration" loading="lazy" />
+              <div class="about-img-fallback" id="aboutImgFallback" hidden>
+                <svg viewBox="0 0 480 300" width="100%" height="100%" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="fbBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#0B1F3A"/>
+                      <stop offset="100%" stop-color="#163761"/>
+                    </linearGradient>
+                    <linearGradient id="fbTeal" x1="0%" y1="100%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#0D9488"/>
+                      <stop offset="100%" stop-color="#2DD4BF"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="480" height="300" rx="20" fill="url(#fbBg)"/>
+                  <circle cx="380" cy="70" r="80" fill="rgba(45,212,191,0.16)"/>
+                  <path d="M40 230 C130 220, 170 150, 260 155 C330 160, 360 95, 430 75" stroke="url(#fbTeal)" stroke-width="5" fill="none" stroke-linecap="round"/>
+                  <circle cx="40" cy="230" r="7" fill="#FFFFFF"/>
+                  <circle cx="260" cy="155" r="7" fill="#2DD4BF"/>
+                  <circle cx="430" cy="75" r="9" fill="#FFFFFF"/>
+                </svg>
+              </div>
+              <div class="about-float-badge">
+                <span class="about-badge-icon">✦</span>
+                <div>
+                  <strong>Built for Modern Campuses</strong>
+                  <span>Clarity over portal overload</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-pillars">
+              <div class="pillar-item">
+                <strong>Student-First Privacy</strong>
+                <span>Your academic profile stays under your control.</span>
+              </div>
+              <div class="pillar-item">
+                <strong>Actionable Insights</strong>
+                <span>Every insight leads directly to a concrete next step.</span>
+              </div>
+              <div class="pillar-item">
+                <strong>Always-On Guidance</strong>
+                <span>Structured clarity whenever deadlines pile up.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-content reveal reveal-delay-1">
+            <span class="section-tag">About FuturePath AI</span>
+            <h2 class="section-title">Why Students Need a Smarter Academic Layer</h2>
+            <p class="about-lead">
+              College campuses overflow with possibilities—yet most students miss life-changing internships, scholarships, and skill milestones simply because information is fragmented, noisy, and generic.
+            </p>
+
+            <div class="problem-solution-stack">
+              <div class="ps-card problem">
+                <div class="ps-label">
+                  <span class="ps-icon" aria-hidden="true">!</span>
+                  The Problem
+                </div>
+                <h4>Scattered Information &amp; Missed Direction</h4>
+                <ul>
+                  <li>Critical notices buried across PDFs, WhatsApp groups, emails, and outdated portals.</li>
+                  <li>Generic career checklists that ignore your current degree, strengths, and timeline.</li>
+                  <li>Last-minute scrambling when scholarship or placement deadlines catch you off guard.</li>
+                </ul>
+              </div>
+
+              <div class="ps-card solution">
+                <div class="ps-label">
+                  <span class="ps-icon" aria-hidden="true">✓</span>
+                  The FuturePath Solution
+                </div>
+                <h4>One Intelligent Companion for Every Semester</h4>
+                <ul>
+                  <li>AI notice parsing transforms messy circulars into instant dates, eligibility, and checklists.</li>
+                  <li>Skill diagnostics map your exact gaps to realistic, milestone-based learning roadmaps.</li>
+                  <li>Opportunity matching surfaces high-fit roles and scholarships worth your time.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. Call-to-Action Section
+         =================================================================== -->
+    <section class="section cta-section" id="cta">
+      <div class="container">
+        <div class="cta-card reveal">
+          <div class="cta-pattern" aria-hidden="true"></div>
+          <div class="cta-glow" aria-hidden="true"></div>
+
+          <div class="cta-inner">
+            <span class="cta-tag">Ready to Take the Next Step?</span>
+            <h2>Build Your Future With Clarity, Not Guesswork.</h2>
+            <p class="cta-tagline">
+              Find Your Direction. Build Your Future. Discover Opportunities. Take the Next Step.
+            </p>
+            <div class="cta-buttons">
+              <button type="button" class="btn btn-teal-solid btn-lg" id="btnCtaGetStarted">
+                Create Your Free Profile
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+              <button type="button" class="btn btn-outline-light btn-lg" data-jump-lab="skill-gap">
+                Try the Skill Analyzer
+              </button>
+            </div>
+
+            <form class="cta-newsletter" id="newsletterForm" novalidate>
+              <input type="email" id="newsletterEmail" placeholder="Enter your campus email for weekly opportunity digests" aria-label="Campus email address" required />
+              <button type="submit" class="btn btn-light-solid">Join Digest</button>
+            </form>
+            <p class="cta-footnote" id="newsletterFeedback">Trusted by ambitious undergraduates, graduates, and campus mentors.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       7. Professional Footer
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand-logo brand-logo-dark" aria-label="FuturePath AI Home">
+            <svg class="brand-mark" viewBox="0 0 48 48" width="38" height="38" aria-hidden="true">
+              <rect x="2" y="2" width="44" height="44" rx="13" fill="#163761" stroke="rgba(45,212,191,0.35)" stroke-width="1.5" />
+              <path d="M13 33C13 24.5 18.5 21 26.5 21H31" stroke="rgba(255,255,255,0.22)" stroke-width="2.5" stroke-linecap="round" fill="none" />
+              <path d="M13 33L21.5 24.5L26 28.5L35 16.5" stroke="#2DD4BF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              <path d="M29.2 16.5H35V22.3" stroke="#2DD4BF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              <circle cx="13" cy="33" r="3" fill="#FFFFFF" />
+              <circle cx="21.5" cy="24.5" r="2.2" fill="#2DD4BF" />
+              <path d="M35.5 9.2L36.5 11.7L39 12.7L36.5 13.7L35.5 16.2L34.5 13.7L32 12.7L34.5 11.7Z" fill="#FFFFFF" />
+            </svg>
+            <span class="brand-wordmark">Future<span>Path</span></span>
+            <span class="brand-badge dark">AI</span>
+          </a>
+          <p class="footer-tagline">
+            "Find Your Direction. Build Your Future. Discover Opportunities. Take the Next Step."
+          </p>
+          <p class="footer-desc">
+            Empowering students with structured skill intelligence, verified opportunities, and automated campus clarity.
+          </p>
+          <div class="social-links" aria-label="FuturePath AI social links">
+            <a href="#cta" aria-label="FuturePath AI on LinkedIn" data-info-modal="contact">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#cta" aria-label="FuturePath AI on GitHub" data-info-modal="contact">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </a>
+            <a href="#cta" aria-label="FuturePath AI on X" data-info-modal="contact">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+            </a>
+            <a href="#cta" aria-label="Contact FuturePath AI via Email" data-info-modal="contact">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" data-jump-lab="skill-gap">Skill Gap Analyzer</button></li>
+            <li><button type="button" class="footer-link-btn" data-jump-lab="opportunities">Opportunity Matcher</button></li>
+            <li><button type="button" class="footer-link-btn" data-jump-lab="roadmap">Learning Roadmap</button></li>
+            <li><button type="button" class="footer-link-btn" data-jump-lab="assistant">Campus Assistant</button></li>
+            <li><button type="button" class="footer-link-btn" data-jump-lab="notices">Notice Intelligence</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#feature-lab">Interactive Lab</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#about">About Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support &amp; Legal</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" data-info-modal="guide">Campus Guide</button></li>
+            <li><button type="button" class="footer-link-btn" data-info-modal="privacy">Privacy Policy</button></li>
+            <li><button type="button" class="footer-link-btn" data-info-modal="terms">Terms of Service</button></li>
+            <li><button type="button" class="footer-link-btn" data-info-modal="contact">Contact Team</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 FuturePath AI. All rights reserved.</p>
+        <div class="footer-bottom-right">
+          <span class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            All campus services operational
+          </span>
+          <a href="#home" class="back-to-top" aria-label="Back to top">
+            Top ↑
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       Modals: Login, Get Started / Profile Builder, Opportunity Details, Info
+       ===================================================================== -->
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle" hidden>
+    <div class="modal-card modal-sm">
+      <button type="button" class="modal-close" data-close-modal="loginModal" aria-label="Close login modal">×</button>
+      <div class="modal-header">
+        <span class="section-tag">Welcome Back</span>
+        <h3 id="loginModalTitle">Sign in to FuturePath AI</h3>
+        <p>Access your saved opportunities, skill scores, and roadmap progress.</p>
+      </div>
+      <form id="loginForm" class="modal-form" novalidate>
+        <div class="field-group">
+          <label for="loginEmail">Campus Email</label>
+          <input type="email" id="loginEmail" class="form-input" placeholder="you@university.edu" required />
+        </div>
+        <div class="field-group">
+          <label for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" minlength="6" required />
+            <button type="button" class="password-toggle" id="toggleLoginPassword" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <div class="form-row-between">
+          <label class="checkbox-label">
+            <input type="checkbox" id="loginRemember" checked />
+            <span>Remember this device</span>
+          </label>
+          <button type="button" class="text-link-btn" id="btnDemoLogin">Use Demo Account</button>
+        </div>
+        <p class="form-error" id="loginError" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="btnLoginSubmit">Sign In</button>
+        <p class="modal-switch">
+          New to FuturePath AI?
+          <button type="button" class="text-link-btn" id="switchToGetStarted">Create a student account</button>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Get Started / Student Registration & Profile Editor Modal -->
+  <div class="modal-overlay" id="onboardingModal" role="dialog" aria-modal="true" aria-labelledby="onboardingModalTitle" hidden>
+    <div class="modal-card modal-profile">
+      <button type="button" class="modal-close" data-close-modal="onboardingModal" aria-label="Close onboarding modal">×</button>
+      <div class="modal-header">
+        <span class="section-tag" id="onboardingStepLabel">Step 1 of 3 · Account Basics</span>
+        <h3 id="onboardingModalTitle">Create Your FuturePath Account</h3>
+        <p id="onboardingSubtitle">Register once and save your academic profile securely in the FuturePath SQLite database.</p>
+      </div>
+
+      <div class="onboarding-progress" aria-hidden="true">
+        <div class="onboarding-step-dot is-active" data-step-indicator="1">1</div>
+        <div class="onboarding-line"></div>
+        <div class="onboarding-step-dot" data-step-indicator="2">2</div>
+        <div class="onboarding-line"></div>
+        <div class="onboarding-step-dot" data-step-indicator="3">3</div>
+      </div>
+
+      <form id="onboardingForm" class="modal-form" novalidate>
+        <!-- Step 1: Account Credentials -->
+        <div class="onboarding-step is-active" data-onboard-step="1">
+          <div class="field-group">
+            <label for="profileName">Full Name</label>
+            <input type="text" id="profileName" class="form-input" placeholder="e.g., Aarav Sharma" required />
+          </div>
+          <div class="field-group">
+            <label for="profileEmail">Campus Email</label>
+            <input type="email" id="profileEmail" class="form-input" placeholder="aarav@university.edu" required />
+          </div>
+          <div class="form-two-col" id="registerPasswordRow">
+            <div class="field-group">
+              <label for="profilePassword">Password</label>
+              <input type="password" id="profilePassword" class="form-input" placeholder="Min. 8 chars (letter + number)" autocomplete="new-password" />
+            </div>
+            <div class="field-group">
+              <label for="profileConfirmPassword">Confirm Password</label>
+              <input type="password" id="profileConfirmPassword" class="form-input" placeholder="Re-enter password" autocomplete="new-password" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Academic & Learning Preferences -->
+        <div class="onboarding-step" data-onboard-step="2">
+          <div class="form-two-col">
+            <div class="field-group">
+              <label for="profileMajor">Branch / Major</label>
+              <select id="profileMajor" class="form-select">
+                <option value="Computer Science">Computer Science</option>
+                <option value="Data Science">Data Science</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="Electronics & ECE">Electronics &amp; ECE</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Business & Analytics">Business &amp; Analytics</option>
+                <option value="Design & HCI">Design &amp; HCI</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="profileYear">Academic Year</label>
+              <select id="profileYear" class="form-select">
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year" selected>3rd Year</option>
+                <option value="Final Year">Final Year</option>
+                <option value="Postgraduate">Postgraduate</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-two-col">
+            <div class="field-group">
+              <label for="profileCgpa">Current CGPA (optional)</label>
+              <input type="number" id="profileCgpa" class="form-input" step="0.01" min="0" max="10" placeholder="e.g., 8.4" />
+            </div>
+            <div class="field-group">
+              <label for="profileLanguage">Preferred Language</label>
+              <select id="profileLanguage" class="form-select">
+                <option value="English">English</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Telugu">Telugu</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Kannada">Kannada</option>
+                <option value="Marathi">Marathi</option>
+                <option value="Bengali">Bengali</option>
+                <option value="Malayalam">Malayalam</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Learning Preferences</label>
+            <div class="skill-toggle-grid compact" id="learningPrefsGrid">
+              <button type="button" class="skill-toggle-btn is-selected" data-pref="Hands-on Projects">✓ Hands-on Projects</button>
+              <button type="button" class="skill-toggle-btn is-selected" data-pref="Interactive Labs">✓ Interactive Labs</button>
+              <button type="button" class="skill-toggle-btn" data-pref="Visual Roadmaps">+ Visual Roadmaps</button>
+              <button type="button" class="skill-toggle-btn" data-pref="Video Tutorials">+ Video Tutorials</button>
+              <button type="button" class="skill-toggle-btn" data-pref="Reading & Notes">+ Reading &amp; Notes</button>
+              <button type="button" class="skill-toggle-btn" data-pref="Peer Study Groups">+ Peer Study Groups</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Career Target, Skills, Proficiency & Goals -->
+        <div class="onboarding-step" data-onboard-step="3">
+          <div class="field-group">
+            <label for="profileRole">Primary Career Target</label>
+            <select id="profileRole" class="form-select">
+              <option value="ml">AI/ML Engineer</option>
+              <option value="datascientist">Data Scientist</option>
+              <option value="fullstack" selected>Full Stack Developer</option>
+              <option value="software">Software Engineer</option>
+              <option value="data">Data Analyst</option>
+              <option value="product">Product Designer</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Technical Skills &amp; Proficiency</label>
+            <div class="skill-toggle-grid compact" id="onboardingSkillGrid"></div>
+            <div class="proficiency-list" id="proficiencyList"></div>
+          </div>
+          <div class="field-group">
+            <label for="profileInterests">Career Interests (comma-separated)</label>
+            <input type="text" id="profileInterests" class="form-input" placeholder="e.g., Web Engineering, Cloud Systems, AI Research" />
+          </div>
+          <div class="field-group">
+            <label for="profileGoalsText">Career Goals</label>
+            <textarea id="profileGoalsText" class="form-input profile-textarea" rows="2" placeholder="Describe what you want to achieve over the next 6–12 months..."></textarea>
+          </div>
+        </div>
+
+        <p class="form-error" id="onboardingError" role="alert"></p>
+
+        <div class="onboarding-nav">
+          <button type="button" class="btn btn-outline" id="btnOnboardBack" hidden>← Back</button>
+          <button type="button" class="btn btn-primary" id="btnOnboardNext">Continue →</button>
+          <button type="submit" class="btn btn-primary" id="btnOnboardSubmit" hidden>Create Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Opportunity Detail Modal -->
+  <div class="modal-overlay" id="oppModal" role="dialog" aria-modal="true" aria-labelledby="oppModalTitle" hidden>
+    <div class="modal-card modal-sm">
+      <button type="button" class="modal-close" data-close-modal="oppModal" aria-label="Close opportunity details">×</button>
+      <div class="modal-header">
+        <div class="opp-modal-badges" id="oppModalBadges"></div>
+        <h3 id="oppModalTitle">Opportunity Details</h3>
+        <p id="oppModalOrg"></p>
+      </div>
+      <div class="opp-modal-body" id="oppModalBody"></div>
+      <div class="opp-modal-actions">
+        <button type="button" class="btn btn-outline" id="btnOppModalSave">Bookmark</button>
+        <button type="button" class="btn btn-primary" id="btnOppModalRemind">Add Calendar Reminder</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Info / Contact / Legal Modal -->
+  <div class="modal-overlay" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle" hidden>
+    <div class="modal-card modal-sm">
+      <button type="button" class="modal-close" data-close-modal="infoModal" aria-label="Close dialog">×</button>
+      <div class="modal-header">
+        <span class="section-tag" id="infoModalTag">FuturePath AI</span>
+        <h3 id="infoModalTitle">Information</h3>
+      </div>
+      <div class="info-modal-body" id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts (classic defer so file:// fallback works reliably too) -->
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/api.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

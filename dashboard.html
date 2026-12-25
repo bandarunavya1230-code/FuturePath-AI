@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard — FuturePath AI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/futurepath-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+</head>
+<body class="dash-body">
+  <div class="dash-shell" id="dashShell">
+    <!-- Persistent Sidebar Navigation -->
+    <aside class="dash-sidebar" id="dashSidebar" aria-label="Dashboard navigation">
+      <div class="dash-brand">
+        <a href="/" class="brand-logo brand-logo-dark" aria-label="FuturePath AI Home">
+          <svg class="brand-mark" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">
+            <rect x="2" y="2" width="44" height="44" rx="13" fill="#163761" stroke="rgba(45,212,191,0.35)" stroke-width="1.5" />
+            <path d="M13 33L21.5 24.5L26 28.5L35 16.5" stroke="#2DD4BF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <path d="M29.2 16.5H35V22.3" stroke="#2DD4BF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <circle cx="13" cy="33" r="3" fill="#FFFFFF" />
+            <path d="M35.5 9.2L36.5 11.7L39 12.7L36.5 13.7L35.5 16.2L34.5 13.7L32 12.7L34.5 11.7Z" fill="#FFFFFF" />
+          </svg>
+          <span class="brand-wordmark">Future<span>Path</span></span>
+          <span class="brand-badge dark">AI</span>
+        </a>
+        <div class="dash-brand-sub" data-i18n="companionLabel">Smart Campus Companion</div>
+      </div>
+
+      <nav class="dash-nav">
+        <button type="button" class="dash-nav-item is-active" data-dash-view="overview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span data-i18n="navOverview">Overview</span>
+        </button>
+        <button type="button" class="dash-nav-item" data-dash-view="skills">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span data-i18n="navSkills">Skill Gap Analysis</span>
+        </button>
+        <button type="button" class="dash-nav-item" data-dash-view="opportunities">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span data-i18n="navOpportunities">Opportunities</span>
+        </button>
+        <button type="button" class="dash-nav-item" data-dash-view="roadmap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+          <span data-i18n="navRoadmap">Learning Roadmap</span>
+        </button>
+        <button type="button" class="dash-nav-item" data-dash-view="notices">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="m9 15 2 2 4-4"/></svg>
+          <span data-i18n="navNotices">Notice Intelligence</span>
+        </button>
+        <button type="button" class="dash-nav-item" data-dash-view="assistant">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span data-i18n="navAssistant">FuturePath AI Assistant</span>
+        </button>
+        <button type="button" class="dash-nav-item" data-dash-view="profile">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span data-i18n="navProfile">Profile Settings</span>
+        </button>
+      </nav>
+
+      <div class="dash-sidebar-footer">
+        <a href="/" class="dash-back-link">← <span data-i18n="backHome">Landing Page</span></a>
+        <div class="dash-auth-chip" id="sidebarAuthChip">
+          <strong id="sidebarUserName">Guest Mode</strong>
+          <span id="sidebarUserRole">Preview Workspace</span>
+        </div>
+        <button type="button" class="btn btn-outline-light btn-sm btn-block" id="btnDashLogout" data-i18n="signOutBtn" hidden>Sign out</button>
+        <a href="/" class="btn btn-teal-solid btn-sm btn-block" id="btnDashSignInLink" data-i18n="signInBtn">Sign in / Register</a>
+      </div>
+    </aside>
+
+    <div class="dash-backdrop" id="dashBackdrop" hidden></div>
+
+    <!-- Main Dashboard Content -->
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="dash-topbar-left">
+          <button type="button" class="dash-hamburger" id="dashHamburger" aria-label="Toggle sidebar">
+            <span></span><span></span><span></span>
+          </button>
+          <div>
+            <h1 class="dash-page-title" id="dashPageTitle">Overview</h1>
+            <p class="dash-page-sub" id="dashEngineStatus">Initializing FuturePath AI intelligence engine...</p>
+          </div>
+        </div>
+        <div class="dash-topbar-right">
+          <select id="dashGoalSelect" class="mini-select" aria-label="Active career goal">
+            <option value="ml">AI/ML Engineer</option>
+            <option value="datascientist">Data Scientist</option>
+            <option value="fullstack" selected>Full Stack Developer</option>
+            <option value="software">Software Engineer</option>
+            <option value="data">Data Analyst</option>
+            <option value="product">Product Designer</option>
+          </select>
+          <div class="lang-toggle" role="group" aria-label="Interface language">
+            <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="te">తెలుగు</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Global Loading Indicator & Error Banner -->
+      <div class="dash-loading-bar" id="dashLoadingBar" hidden aria-live="polite">
+        <span class="dash-spinner"></span>
+        <span data-i18n="loadingMsg">Syncing with FuturePath AI backend...</span>
+      </div>
+      <div class="dash-alert dash-alert-error" id="dashErrorBanner" hidden role="alert"></div>
+
+      <main class="dash-content">
+        <!-- ================= VIEW 1: OVERVIEW ================= -->
+        <section class="dash-view is-active" data-dash-panel="overview">
+          <div class="dash-welcome-card">
+            <div>
+              <span class="dash-welcome-tag" data-i18n="welcomeTag">Student Intelligence Dashboard</span>
+              <h2 id="dashWelcomeHeading">Welcome back, Student!</h2>
+              <p id="dashWelcomeSub">Track your skill development, verified notice deadlines, roadmap progress, and TF-IDF opportunity matches in one workspace.</p>
+            </div>
+            <div class="dash-welcome-actions">
+              <button type="button" class="btn btn-teal-solid btn-sm" data-dash-jump="notices" data-i18n="uploadPdfBtn">Upload Notice PDF</button>
+              <button type="button" class="btn btn-outline-light btn-sm" data-dash-jump="assistant" data-i18n="askAssistantBtn">Ask FuturePath AI</button>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="dash-kpi-grid">
+            <div class="dash-kpi-card">
+              <span data-i18n="kpiSkillDev">Skill Development</span>
+              <strong id="kpiSkillPct">—</strong>
+              <small id="kpiSkillTier">Calculating...</small>
+            </div>
+            <div class="dash-kpi-card">
+              <span data-i18n="kpiTfidf">TF-IDF Similarity</span>
+              <strong id="kpiTfidf">—</strong>
+              <small id="kpiGoalName">Target track</small>
+            </div>
+            <div class="dash-kpi-card">
+              <span data-i18n="kpiRoadmap">Roadmap Tasks</span>
+              <strong id="kpiRoadmapDone">—</strong>
+              <small data-i18n="kpiRoadmapSub">Saved in SQLite</small>
+            </div>
+            <div class="dash-kpi-card">
+              <span data-i18n="kpiDeadlines">Verified Notices</span>
+              <strong id="kpiNoticeCount">—</strong>
+              <small data-i18n="kpiNoticeSub">With page citations</small>
+            </div>
+          </div>
+
+          <!-- Charts Grid -->
+          <div class="dash-grid-2">
+            <div class="dash-card">
+              <div class="dash-card-head">
+                <h3 data-i18n="chartSkillTitle">Skill Development &amp; Proficiency</h3>
+                <span class="badge badge-teal">Chart.js</span>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="chartSkills"></canvas>
+              </div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-card-head">
+                <h3 data-i18n="chartRoadmapTitle">Roadmap Completion Status</h3>
+                <span class="badge badge-navy">Live SQLite</span>
+              </div>
+              <div class="chart-wrap chart-wrap-sm">
+                <canvas id="chartRoadmap"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Summary + Upcoming Deadlines -->
+          <div class="dash-grid-2">
+            <div class="dash-card">
+              <div class="dash-card-head">
+                <h3 data-i18n="profileSummaryTitle">Student Profile Summary</h3>
+                <button type="button" class="text-link-btn" data-dash-jump="profile" data-i18n="editProfileBtn">Edit Profile →</button>
+              </div>
+              <div id="overviewProfileSummary" class="dash-profile-summary"></div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-card-head">
+                <h3 data-i18n="deadlinesTitle">Upcoming Verified Deadlines</h3>
+                <button type="button" class="text-link-btn" data-dash-jump="notices" data-i18n="viewAllBtn">Manage PDFs →</button>
+              </div>
+              <div id="overviewDeadlines" class="dash-list"></div>
+            </div>
+          </div>
+
+          <!-- Opportunity Match Chart + Recent Activities -->
+          <div class="dash-grid-2">
+            <div class="dash-card">
+              <div class="dash-card-head">
+                <h3 data-i18n="chartOppTitle">Top Opportunity Match Scores</h3>
+                <span class="badge badge-amber">SAMPLE DATA</span>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="chartOpportunities"></canvas>
+              </div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-card-head">
+                <h3 data-i18n="activitiesTitle">Recent Activities</h3>
+                <span class="badge badge-teal">Live Log</span>
+              </div>
+              <div id="overviewActivities" class="dash-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 2: SKILL GAP ================= -->
+        <section class="dash-view" data-dash-panel="skills">
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <h3 data-i18n="navSkills">Skill Gap Analysis</h3>
+              <span class="badge badge-teal" id="dashSkillEngineBadge">TF-IDF + Cosine Similarity</span>
+            </div>
+            <div id="dashSkillGapContent"></div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 3: OPPORTUNITIES ================= -->
+        <section class="dash-view" data-dash-panel="opportunities">
+          <div class="sample-data-banner" role="note">
+            <strong>SAMPLE DATA:</strong> Demonstration opportunities, eligibility rules, and schedules are synthetic records — never real external postings or official deadlines.
+          </div>
+          <div class="opp-toolbar">
+            <div class="filter-pills" id="dashOppFilters">
+              <button type="button" class="filter-pill is-active" data-dash-cat="all">All</button>
+              <button type="button" class="filter-pill" data-dash-cat="Internship">Internships</button>
+              <button type="button" class="filter-pill" data-dash-cat="Scholarship">Scholarships</button>
+              <button type="button" class="filter-pill" data-dash-cat="Workshop">Workshops</button>
+              <button type="button" class="filter-pill" data-dash-cat="Hackathon">Hackathons</button>
+            </div>
+          </div>
+          <div class="opp-grid" id="dashOppGrid"></div>
+        </section>
+
+        <!-- ================= VIEW 4: LEARNING ROADMAP ================= -->
+        <section class="dash-view" data-dash-panel="roadmap">
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <div>
+                <h3 id="dashRoadmapTitle">Learning Roadmap</h3>
+                <p class="dash-muted-sub" data-i18n="roadmapSub">Check off tasks to save progress in SQLite and recalculate skill gaps and opportunity scores live.</p>
+              </div>
+              <span class="badge badge-teal" id="dashRoadmapBadge">0 / 0</span>
+            </div>
+            <div id="dashRoadmapList" class="roadmap-task-list"></div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 5: NOTICE INTELLIGENCE (PDF UPLOAD & Q&A) ================= -->
+        <section class="dash-view" data-dash-panel="notices">
+          <div class="dash-grid-2-asym">
+            <div class="dash-card">
+              <div class="dash-card-head">
+                <h3 data-i18n="pdfUploadTitle">Upload Notice PDF (PyMuPDF)</h3>
+                <span class="badge badge-teal">Max 5 MB</span>
+              </div>
+              <form id="pdfUploadForm" class="pdf-upload-box">
+                <label for="pdfFileInput" class="pdf-drop-zone" id="pdfDropZone">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <strong id="pdfFileName" data-i18n="choosePdf">Select a campus notice PDF file</strong>
+                  <span data-i18n="pdfHint">Extracts text page-by-page with source page citations</span>
+                </label>
+                <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" hidden />
+                <button type="submit" class="btn btn-primary btn-block" id="btnUploadPdf" data-i18n="extractBtn">Extract &amp; Analyze PDF</button>
+              </form>
+              <div class="dash-divider-label" data-i18n="savedNoticesLabel">Uploaded &amp; Verified Notices</div>
+              <div id="dashNoticeArchive" class="dash-notice-archive"></div>
+            </div>
+
+            <div class="dash-card">
+              <div class="dash-card-head">
+                <h3 id="selectedNoticeTitle" data-i18n="noticeDetailsTitle">Select a notice to inspect</h3>
+                <span class="badge badge-navy" id="selectedNoticePages">0 pages</span>
+              </div>
+              <div id="selectedNoticeBody" class="dash-notice-body">
+                <p class="dash-muted-sub" data-i18n="selectNoticePrompt">Upload a PDF or click any notice on the left to view deadlines, eligibility, instructions, required documents, and page references.</p>
+              </div>
+              <div class="notice-qa-box" id="noticeQaBox" hidden>
+                <h4 data-i18n="askNoticeTitle">Ask a Question About This Notice</h4>
+                <p class="dash-muted-sub" data-i18n="askNoticeSub">Strictly grounded in the extracted PDF text — unsupported questions are refused clearly.</p>
+                <form id="noticeQaForm" class="assistant-form" style="padding:0;border:none;margin-top:10px;">
+                  <input type="text" id="noticeQaInput" placeholder="e.g., What is the deadline or required documents?" required />
+                  <button type="submit" class="btn btn-primary btn-sm" id="btnAskNotice" data-i18n="askBtn">Ask</button>
+                </form>
+                <div id="noticeQaResult" class="notice-qa-result" hidden></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 6: MULTILINGUAL CAMPUS ASSISTANT ================= -->
+        <section class="dash-view" data-dash-panel="assistant">
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <div>
+                <h3>FuturePath AI Assistant <span class="badge badge-teal" style="margin-left:6px;">English / తెలుగు</span></h3>
+                <p class="dash-muted-sub" data-i18n="assistantSub">Grounded strictly in your student profile, roadmap progress, matched opportunities, and verified uploaded notices.</p>
+              </div>
+            </div>
+            <div class="mini-prompt-row" style="margin-bottom:14px;">
+              <button type="button" class="prompt-chip" data-dash-prompt="Show my profile summary">My profile</button>
+              <button type="button" class="prompt-chip" data-dash-prompt="What are my skill gaps and what should I learn next?">Skill gaps</button>
+              <button type="button" class="prompt-chip" data-dash-prompt="Show my roadmap progress and next tasks">Roadmap progress</button>
+              <button type="button" class="prompt-chip" data-dash-prompt="Recommend top internships and workshops for me">Top opportunities</button>
+              <button type="button" class="prompt-chip" data-dash-prompt="నా నైపుణ్య లోటు ఏమిటి? ఏమి నేర్చుకోవాలి?">తెలుగు: నైపుణ్య లోటు</button>
+              <button type="button" class="prompt-chip" data-dash-prompt="What is the hostel cafeteria menu today?">Test unsupported query</button>
+            </div>
+            <div class="dash-chat-box">
+              <div class="dash-chat-messages" id="dashChatMessages" aria-live="polite"></div>
+              <form id="dashChatForm" class="assistant-form">
+                <input type="text" id="dashChatInput" placeholder="Ask in English or Telugu..." required />
+                <button type="submit" class="btn btn-primary" id="btnDashChatSend" data-i18n="sendBtn">Send</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 7: PROFILE SETTINGS ================= -->
+        <section class="dash-view" data-dash-panel="profile">
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <h3 data-i18n="navProfile">Profile Settings</h3>
+              <span class="badge badge-navy" id="dashProfileModeBadge">SQLite Profile</span>
+            </div>
+            <form id="dashProfileForm" class="dash-profile-form">
+              <div class="form-two-col">
+                <div class="field-group">
+                  <label for="dpName">Full Name</label>
+                  <input type="text" id="dpName" class="form-input" required />
+                </div>
+                <div class="field-group">
+                  <label for="dpBranch">Branch / Major</label>
+                  <select id="dpBranch" class="form-select">
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Electronics & ECE">Electronics &amp; ECE</option>
+                    <option value="Mechanical Engineering">Mechanical Engineering</option>
+                    <option value="Business & Analytics">Business &amp; Analytics</option>
+                    <option value="Design & HCI">Design &amp; HCI</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-two-col">
+                <div class="field-group">
+                  <label for="dpYear">Academic Year</label>
+                  <select id="dpYear" class="form-select">
+                    <option value="1st Year">1st Year</option>
+                    <option value="2nd Year">2nd Year</option>
+                    <option value="3rd Year">3rd Year</option>
+                    <option value="Final Year">Final Year</option>
+                    <option value="Postgraduate">Postgraduate</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="dpCgpa">CGPA</label>
+                  <input type="number" id="dpCgpa" class="form-input" step="0.01" min="0" max="10" />
+                </div>
+              </div>
+              <div class="form-two-col">
+                <div class="field-group">
+                  <label for="dpLang">Preferred Language</label>
+                  <select id="dpLang" class="form-select">
+                    <option value="English">English</option>
+                    <option value="Telugu">Telugu</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="Tamil">Tamil</option>
+                    <option value="Kannada">Kannada</option>
+                    <option value="Marathi">Marathi</option>
+                    <option value="Bengali">Bengali</option>
+                    <option value="Malayalam">Malayalam</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="dpGoal">Career Goal</label>
+                  <select id="dpGoal" class="form-select">
+                    <option value="ml">AI/ML Engineer</option>
+                    <option value="datascientist">Data Scientist</option>
+                    <option value="fullstack">Full Stack Developer</option>
+                    <option value="software">Software Engineer</option>
+                    <option value="data">Data Analyst</option>
+                    <option value="product">Product Designer</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="dpInterests">Career Interests (comma-separated)</label>
+                <input type="text" id="dpInterests" class="form-input" placeholder="Web Engineering, AI Systems, Data Science" />
+              </div>
+              <div class="field-group">
+                <label for="dpSkills">Technical Skills (comma-separated)</label>
+                <input type="text" id="dpSkills" class="form-input" placeholder="Python, SQL & Databases, JavaScript" />
+              </div>
+              <div class="field-group">
+                <label for="dpGoalsText">Career Goals</label>
+                <textarea id="dpGoalsText" class="form-input profile-textarea" rows="2"></textarea>
+              </div>
+              <p class="form-error" id="dashProfileMsg"></p>
+              <button type="submit" class="btn btn-primary" id="btnSaveDashProfile" data-i18n="saveProfileBtn">Save Profile Changes</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="assets/js/api.js" defer></script>
+  <script src="assets/js/dashboard.js" defer></script>
+</body>
+</html>
