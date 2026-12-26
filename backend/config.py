@@ -6,7 +6,11 @@ from datetime import timedelta
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-INSTANCE_DIR = BASE_DIR / "instance"
+INSTANCE_DIR = (
+    Path("/tmp/futurepath-instance")
+    if os.environ.get("VERCEL")
+    else BASE_DIR / "instance"
+)
 
 
 def _normalize_database_url(raw_url: str) -> str:
